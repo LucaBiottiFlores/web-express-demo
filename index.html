@@ -446,7 +446,7 @@
       .art-ciencia .portrait { width: min(62%, 230px); }
       [data-theme="cuidado-en-red"] .hero-inner { grid-template-columns: 1fr; }
       [data-theme="cuidado-en-red"] .art-red .photo { min-height: 300px; max-height: 420px; }
-      [data-theme="precision-mineral"] .hero-art { order: 0; }
+      [data-theme="precision-mineral"] .hero-art { order: 2; }
       [data-theme="consulta-editorial"] .nav .btn { display: inline-flex; }
       [data-theme="consulta-editorial"] .nav-links { display: none; }
       [data-theme="consulta-editorial"] .nav.open .nav-links { display: flex; }
@@ -472,12 +472,208 @@
       .reveal { opacity: 1; transform: none; }
     }
   </style>
+
+  <style id="mobile-ux">
+    /* Selector móvil tipo dropdown */
+    .style-mobile-trigger { display: none; }
+    @media (max-width: 720px) {
+      .style-bar { display: block; padding: 10px 14px; position: relative; }
+      .style-bar-label { display: none; }
+      .style-mobile-trigger {
+        display: flex; width: 100%; min-height: 48px; align-items: center; gap: 10px;
+        background: transparent; border: 0; color: #F6F2EA; font-family: "Manrope", system-ui, sans-serif;
+        font-size: 13px; cursor: pointer; padding: 0 4px; text-align: left;
+      }
+      .style-mobile-trigger .trigger-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; border: 1px solid rgba(255,255,255,.35); }
+      .style-mobile-trigger .trigger-label { flex: 1; color: #9DAF9F; letter-spacing: .02em; }
+      .style-mobile-trigger .trigger-label strong { color: #F6F2EA; font-size: 14px; margin-left: 4px; }
+      .style-mobile-trigger svg { transition: transform .2s ease; opacity: .8; }
+      .style-bar.open .style-mobile-trigger svg { transform: rotate(180deg); }
+      .style-tabs {
+        display: none; position: absolute; z-index: 120; left: 10px; right: 10px; top: calc(100% + 4px);
+        flex-direction: column; gap: 4px; padding: 8px; background: #1B2520; border-radius: 16px;
+        box-shadow: 0 24px 50px rgba(0,0,0,.38); border: 1px solid rgba(255,255,255,.12);
+      }
+      .style-bar.open .style-tabs { display: flex; }
+      .style-tab {
+        width: 100%; min-height: 48px; border-radius: 11px; padding: 10px 14px; font-size: 14px;
+        justify-content: flex-start; gap: 10px; background: transparent; border-color: transparent;
+      }
+      .style-tab[aria-pressed="true"] { background: #F6F2EA; color: #1B2520; }
+      .style-tab .num { font-size: 11px; }
+      header.site-header { top: 0; }
+
+      /* Mobile global simplification */
+      .wrap { padding: 0 20px; }
+      section { padding: 56px 0; }
+      .nav { height: 62px; }
+      .brand-mark { width: 34px; height: 34px; }
+      .brand-mark svg { width: 19px; height: 19px; }
+      .brand-name strong { font-size: 16px; }
+      .brand-name span { font-size: 9.5px; }
+      .nav.open .nav-links { top: 62px; }
+      .section-head { margin-bottom: 28px; }
+      .section-head h2 { font-size: 30px; line-height: 1.08; margin: 10px 0 10px; }
+      .section-head p { font-size: 14.5px; line-height: 1.55; }
+      .eyebrow { font-size: 10.5px; letter-spacing: .13em; }
+
+      /* Hero móvil: mensaje + imagen protagonistas */
+      .hero { padding: 26px 0 34px; }
+      .hero-inner { display: flex !important; flex-direction: column; gap: 0 !important; padding: 0 20px; }
+      .hero-copy { display: contents; }
+      .hero-text { order: 1; }
+      .hero-art { order: 2; width: 100%; max-width: none; margin: 14px 0 18px; min-height: 0; }
+      .hero-cta { order: 3; }
+      .hero h1 { font-size: clamp(34px, 9.8vw, 42px); line-height: 1.02; margin: 10px 0 12px; }
+      .hero-lead { font-size: 15px; line-height: 1.5; margin-bottom: 0; max-width: none; }
+      .hero-actions { margin-bottom: 14px; gap: 8px; }
+      .hero-actions .btn { width: 100%; min-height: 50px; padding: 14px 20px; font-size: 15px; }
+      .hero-actions .btn-ghost { display: none; }
+      .hero-facts {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+        padding-top: 14px; margin-top: 2px; border-top: 1px solid var(--line);
+      }
+      .fact strong { font-size: 20px; }
+      .fact span { font-size: 10.5px; line-height: 1.3; display: block; }
+
+      /* Hero art por tema (grande y sin recortes raros) */
+      .art-calma .arch { aspect-ratio: 4 / 3.15; max-height: 320px; width: 100%; border-radius: 160px 160px 20px 20px; }
+      .art-calma .hero-card { left: 10px; bottom: 10px; padding: 10px 12px; max-width: 205px; border-radius: 12px; gap: 10px; }
+      .art-calma .hero-card strong { font-size: 12px; }
+      .art-calma .hero-card span { font-size: 10.5px; }
+      .art-mineral { padding: 10px; }
+      .art-mineral .frame { aspect-ratio: 4 / 3.1; max-height: 315px; }
+      .art-mineral img { object-position: 50% 30%; }
+      .art-ciencia { height: 285px; min-height: 285px; border-radius: 24px; }
+      .art-ciencia .portrait { width: 64%; max-width: 200px; border-width: 5px; }
+      .art-ciencia .orb-small { width: 38px; height: 38px; right: 16px; top: 16px; }
+      .art-ciencia .orb-tiny { width: 20px; height: 20px; left: 18px; bottom: 22px; }
+      .art-ciencia .pill { bottom: 14px; font-size: 9.5px; padding: 7px 13px; letter-spacing: .08em; }
+      .art-editorial figure { max-width: 100%; padding: 10px 0 0 10px; }
+      .art-editorial .frame { right: 10px; bottom: 30px; }
+      .art-editorial .photo { aspect-ratio: 4 / 3.1; max-height: 320px; }
+      .art-editorial .photo img { object-position: 50% 30%; }
+      .art-editorial figcaption { font-size: 11px; margin-top: 6px; }
+      [data-theme="precision-mineral"] .hero-art { order: 2; }
+      [data-theme="precision-mineral"] .hero h1 { font-size: clamp(32px, 9.2vw, 40px); line-height: 1; }
+      [data-theme="precision-mineral"] .hero .eyebrow { white-space: nowrap; font-size: 9.5px; letter-spacing: .1em; }
+
+      [data-theme="ciencia-clara"] .hero-copy { display: contents; }
+      [data-theme="ciencia-clara"] .hero-text { text-align: center; max-width: 560px; margin: 0 auto; }
+      [data-theme="ciencia-clara"] .hero-lead { margin-left: auto; margin-right: auto; }
+      [data-theme="ciencia-clara"] .hero-cta { width: 100%; }
+      [data-theme="ciencia-clara"] .hero-facts { text-align: center; }
+
+      [data-theme="cuidado-en-red"] .hero { padding: 0; }
+      [data-theme="cuidado-en-red"] .hero-inner { padding: 0; }
+      [data-theme="cuidado-en-red"] .hero-copy { display: contents; padding: 0; max-width: none; }
+      [data-theme="cuidado-en-red"] .hero-text { order: 1; padding: 30px 20px 0; }
+      [data-theme="cuidado-en-red"] .hero-cta { order: 3; padding: 0 20px 32px; }
+      [data-theme="cuidado-en-red"] .hero-art { order: 2; margin: 16px 0 20px; }
+      [data-theme="cuidado-en-red"] .hero h1 { font-size: clamp(34px, 9.5vw, 42px); }
+      [data-theme="cuidado-en-red"] .art-red .photo { height: 235px; min-height: 0; }
+      [data-theme="cuidado-en-red"] .art-red { height: 235px; }
+      [data-theme="cuidado-en-red"] .hero-facts { border-top-color: rgba(255,255,255,.22); }
+
+      [data-theme="consulta-editorial"] .hero { padding: 28px 0 36px; }
+      [data-theme="consulta-editorial"] .hero-inner { padding: 0 20px; gap: 0 !important; }
+      [data-theme="consulta-editorial"] .hero-text { order: 1; }
+      [data-theme="consulta-editorial"] .hero-art { order: 2; margin: 16px 0 18px; }
+      [data-theme="consulta-editorial"] .hero-cta { order: 3; }
+      [data-theme="consulta-editorial"] .hero h1 { font-size: clamp(32px, 8.8vw, 38px); line-height: 1.04; }
+      [data-theme="consulta-editorial"] .nav { flex-wrap: nowrap; justify-content: space-between; padding: 10px 20px; }
+      [data-theme="consulta-editorial"] .brand { flex-direction: row; text-align: left; gap: 0; }
+      [data-theme="consulta-editorial"] .brand-mark { display: none; }
+      [data-theme="consulta-editorial"] .brand-name strong { font-size: 20px; }
+      [data-theme="consulta-editorial"] .brand-name span { display: none; }
+      [data-theme="consulta-editorial"] .nav .btn { display: none; }
+      [data-theme="consulta-editorial"] .nav.open .nav-links { display: flex; }
+      [data-theme="consulta-editorial"] .hero .eyebrow { font-size: 10px; }
+
+      /* Servicios compactos */
+      .service-grid { gap: 12px; }
+      .service { padding: 20px; }
+      .service-num { margin-bottom: 10px; font-size: 11px; }
+      .service h3 { font-size: 21px; margin-bottom: 6px; }
+      .service p { font-size: 14px; line-height: 1.5; }
+      .service ul { display: none; }
+
+      /* Proceso compacto */
+      .how-grid { gap: 16px; }
+      .how-step { padding-top: 14px; }
+      .how-step .step { font-size: 10.5px; }
+      .how-step h3 { font-size: 21px; margin: 5px 0 6px; }
+      .how-step p { font-size: 14px; line-height: 1.5; }
+      [data-theme="ciencia-clara"] .how-step, [data-theme="cuidado-en-red"] .how-step { padding: 18px; }
+
+      /* Sobre mí */
+      .about { padding: 50px 0; }
+      .about-grid { gap: 22px; }
+      .about-img { aspect-ratio: 16 / 10; max-height: 230px; }
+      .about h2 { font-size: 30px; margin: 8px 0 12px; }
+      .about p { font-size: 14.5px; line-height: 1.55; margin-bottom: 10px; }
+      .about-list { margin-top: 16px; gap: 8px; }
+      .about-list li { font-size: 13.5px; }
+
+      /* Testimonios en carrusel horizontal */
+      .quotes {
+        display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px;
+        margin: 0 -20px; padding: 0 20px 8px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      }
+      .quotes::-webkit-scrollbar { display: none; }
+      .quote { min-width: 84%; scroll-snap-align: center; padding: 22px; }
+      .quote p { font-size: 17px; line-height: 1.4; margin-bottom: 16px; }
+      [data-theme="consulta-editorial"] .quote { padding: 18px 0; }
+      [data-theme="precision-mineral"] .quote { border-left-width: 2px; }
+
+      /* FAQ */
+      details { padding: 14px 0; }
+      summary { font-size: 15px; }
+      details p { font-size: 13.5px; line-height: 1.5; }
+
+      /* Contacto */
+      .contact-grid { gap: 26px; }
+      .contact-info h2 { font-size: 32px; margin: 10px 0 12px; }
+      .contact-info > p { font-size: 14.5px; margin-bottom: 20px; }
+      .contact-rows { gap: 12px; }
+      .contact-row { padding-bottom: 12px; gap: 12px; }
+      .contact-row a, .contact-row span { font-size: 14px; }
+      .contact-icon { width: 38px; height: 38px; }
+      form { padding: 22px; }
+      form h3 { font-size: 22px; }
+      form > p { font-size: 12.5px; margin-bottom: 16px; }
+      .field { margin-bottom: 12px; }
+      .field input, .field select, .field textarea { font-size: 16px; min-height: 46px; }
+      .btn { min-height: 46px; }
+
+      /* Footer */
+      footer.site-footer { padding: 30px 0 26px; }
+      .footer-grid { gap: 14px; }
+      .footer-brand { font-size: 18px; }
+      .footer-grid p { font-size: 11.5px; }
+      .wa-float { width: 52px; height: 52px; right: 16px; bottom: 16px; }
+      .wa-float svg { width: 27px; height: 27px; }
+    }
+    @media (max-width: 960px) {
+      [data-theme="precision-mineral"] .hero-inner,
+      [data-theme="consulta-editorial"] .hero-inner,
+      [data-theme="cuidado-en-red"] .hero-inner,
+      [data-theme="ciencia-clara"] .hero-inner { grid-template-columns: 1fr; gap: 26px; }
+      [data-theme="precision-mineral"] .hero-art { order: 2; }
+    }
+  </style>
+
 </head>
 <body>
 
   <div class="style-bar" role="region" aria-label="Selector de estilos de la demo">
     <span class="style-bar-label">Web Express 72h · Demo</span>
-    <div class="style-tabs" role="group" aria-label="Elige un estilo">
+    <button class="style-mobile-trigger" id="styleTrigger" type="button" aria-expanded="false" aria-controls="styleTabs">
+      <span class="trigger-dot" id="styleDot" aria-hidden="true"></span>
+      <span class="trigger-label">Estilo <strong id="styleCurrent">Calma Natural</strong></span>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="style-tabs" id="styleTabs" role="group" aria-label="Elige un estilo">
       <button class="style-tab" type="button" data-theme-btn="calma-natural" aria-pressed="true"><span class="swatch" style="background:#1F3D32"></span><span class="num">01</span> Calma Natural</button>
       <button class="style-tab" type="button" data-theme-btn="precision-mineral" aria-pressed="false"><span class="swatch" style="background:#24565D"></span><span class="num">02</span> Precisión Mineral</button>
       <button class="style-tab" type="button" data-theme-btn="ciencia-clara" aria-pressed="false"><span class="swatch" style="background:#006B76"></span><span class="num">03</span> Ciencia Clara</button>
@@ -518,9 +714,12 @@
     <section class="hero">
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow">Kinesiología en Las Condes</p>
-          <h1>Muévete sin dolor.<br>Vive <em>mejor</em>.</h1>
-          <p class="hero-lead">Atención kinesiológica personalizada para recuperar tu movimiento, aliviar el dolor y volver a hacer lo que te gusta — a tu ritmo y con un plan claro.</p>
+          <div class="hero-text">
+            <p class="eyebrow">Kinesiología en Las Condes</p>
+            <h1>Muévete sin dolor.<br>Vive <em>mejor</em>.</h1>
+            <p class="hero-lead">Atención kinesiológica personalizada para recuperar tu movimiento, aliviar el dolor y volver a hacer lo que te gusta — a tu ritmo y con un plan claro.</p>
+          </div>
+          <div class="hero-cta">
           <div class="hero-actions">
             <a class="btn btn-primary" href="#contacto">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -532,6 +731,7 @@
             <div class="fact"><strong>+10</strong><span>años de experiencia</span></div>
             <div class="fact"><strong>+1.200</strong><span>pacientes acompañados</span></div>
             <div class="fact"><strong>1:1</strong><span>atención personalizada</span></div>
+          </div>
           </div>
         </div>
 
@@ -726,10 +926,39 @@
     const html = document.documentElement;
     const tabs = Array.from(document.querySelectorAll("[data-theme-btn]"));
     const validThemes = tabs.map(t => t.dataset.themeBtn);
+    const themeMeta = {
+      "calma-natural": { name: "Calma Natural", color: "#1F3D32" },
+      "precision-mineral": { name: "Precisión Mineral", color: "#24565D" },
+      "ciencia-clara": { name: "Ciencia Clara", color: "#006B76" },
+      "cuidado-en-red": { name: "Cuidado en Red", color: "#155775" },
+      "consulta-editorial": { name: "Consulta Editorial", color: "#643D50" }
+    };
+    const styleBar = document.querySelector(".style-bar");
+    const styleTrigger = document.getElementById("styleTrigger");
+    const styleCurrent = document.getElementById("styleCurrent");
+    const styleDot = document.getElementById("styleDot");
+    function closeStyleMenu() {
+      styleBar.classList.remove("open");
+      styleTrigger.setAttribute("aria-expanded", "false");
+    }
+    styleTrigger.addEventListener("click", () => {
+      const open = styleBar.classList.toggle("open");
+      styleTrigger.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => {
+      if (styleBar.classList.contains("open") && !styleBar.contains(e.target)) closeStyleMenu();
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeStyleMenu(); });
     function applyTheme(id, updateUrl) {
       if (!validThemes.includes(id)) id = validThemes[0];
       html.setAttribute("data-theme", id);
       tabs.forEach(t => t.setAttribute("aria-pressed", String(t.dataset.themeBtn === id)));
+      const meta = themeMeta[id];
+      if (meta) {
+        styleCurrent.textContent = meta.name;
+        styleDot.style.background = meta.color;
+      }
+      if (updateUrl) closeStyleMenu();
       if (updateUrl) {
         const url = new URL(window.location.href);
         url.searchParams.set("tema", id);
